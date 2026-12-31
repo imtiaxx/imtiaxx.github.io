@@ -483,8 +483,11 @@ section{padding:96px 0;position:relative;scroll-margin-top:74px}
   transition:border-color .2s,background .2s,transform .2s;font:500 .85rem var(--mono);
 }
 a.contact-card:hover{border-color:var(--accent);background:rgba(224,53,90,.07);transform:translateX(3px)}
+.contact-card .cc-left{display:flex;align-items:center;gap:13px;min-width:0}
+.cc-ic{width:38px;height:38px;border-radius:9px;background:rgba(143,22,52,.18);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-ic svg{width:18px;height:18px}
 .contact-card .lbl{font-size:.67rem;color:var(--accent);display:block;margin-bottom:3px;letter-spacing:.08em}
-.contact-card .val{color:var(--text)}
+.contact-card .val{color:var(--text);display:block;overflow-wrap:anywhere}
 .contact-card .arr{color:var(--accent);font-size:1.15rem}
 .contact-form{position:relative;z-index:1;display:grid;gap:16px}
 .field label{display:block;font:500 .74rem var(--mono);color:var(--accent);margin-bottom:8px}
@@ -996,13 +999,26 @@ a.contact-card:hover{border-color:var(--accent);background:rgba(224,53,90,.07);t
           <h2>Let's build something <span>exceptional.</span></h2>
           <p>Have a project, role, or collaboration in mind? Let's talk about how we can bring it to life with clean, reliable software.</p>
           <div class="contact-links">
-            <a class="contact-card" href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">
-              <span><span class="lbl">GITHUB</span><span class="val">github.com/imtiaxx</span></span>
+            <a class="contact-card" href="https://www.linkedin.com/in/imtiaz-alii-916844406/" target="_blank" rel="noreferrer" aria-label="Connect with Imtiaz Ali on LinkedIn">
+              <span class="cc-left">
+                <span class="cc-ic" style="color:#4da3ff"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                <span><span class="lbl">LINKEDIN</span><span class="val">linkedin.com/in/imtiaz-alii</span></span>
+              </span>
+              <span class="arr">↗</span>
+            </a>
+            <a class="contact-card" href="https://github.com/imtiaxx" target="_blank" rel="noreferrer" aria-label="View Imtiaz Ali on GitHub">
+              <span class="cc-left">
+                <span class="cc-ic" style="color:#ffffff"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+                <span><span class="lbl">GITHUB</span><span class="val">github.com/imtiaxx</span></span>
+              </span>
               <span class="arr">↗</span>
             </a>
             <div class="contact-card" style="cursor:default">
-              <span><span class="lbl">LOCATION</span><span class="val">Peshawar, Pakistan · UTC+5</span></span>
-              <span class="arr" style="font-size:.8rem">●</span>
+              <span class="cc-left">
+                <span class="cc-ic" style="color:var(--accent-bright)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <span><span class="lbl">LOCATION</span><span class="val">Peshawar, Pakistan · UTC+5</span></span>
+              </span>
+              <span class="arr" style="font-size:.7rem">●</span>
             </div>
           </div>
         </div>
@@ -1032,7 +1048,7 @@ a.contact-card:hover{border-color:var(--accent);background:rgba(224,53,90,.07);t
 <footer class="footer">
   <div class="wrap footer-inner">
     <span>© <span id="year"></span> Imtiaz Ali · Software Engineer</span>
-    <span>$ exit <span class="exit-code">0</span> &nbsp;·&nbsp; <a href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">github</a> · <a href="#home">cd ~</a></span>
+    <span>$ exit <span class="exit-code">0</span> &nbsp;·&nbsp; <a href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">github</a> · <a href="https://www.linkedin.com/in/imtiaz-alii-916844406/" target="_blank" rel="noreferrer">linkedin</a> · <a href="#home">cd ~</a></span>
   </div>
 </footer>
 
@@ -1220,6 +1236,7 @@ const commands = {
     '  <span class="t-cream">stack</span>      running containers',
     '  <span class="t-cream">ls</span>         list project directories',
     '  <span class="t-cream">github</span>     open GitHub profile ↗',
+    '  <span class="t-cream">linkedin</span>   open LinkedIn profile ↗',
     '  <span class="t-cream">contact</span>    jump to contact section',
     '  <span class="t-cream">clear</span>      clear terminal'
   ],
@@ -1265,6 +1282,11 @@ termInput.addEventListener('keydown', e => {
   if (cmd === 'github' || (cmd === 'open' && arg === 'github')) {
     addLine('Opening <a href="https://github.com/imtiaxx" target="_blank" rel="noreferrer" class="t-gold" style="text-decoration:underline">github.com/imtiaxx ↗</a>');
     window.open('https://github.com/imtiaxx', '_blank', 'noopener');
+    return;
+  }
+  if (cmd === 'linkedin') {
+    addLine('Opening <a href="https://www.linkedin.com/in/imtiaz-alii-916844406/" target="_blank" rel="noreferrer" class="t-gold" style="text-decoration:underline">LinkedIn — Imtiaz Ali ↗</a>');
+    window.open('https://www.linkedin.com/in/imtiaz-alii-916844406/', '_blank', 'noopener');
     return;
   }
   if (cmd === 'contact') {
