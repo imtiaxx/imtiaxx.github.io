@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0f0d">
+<meta name="description" content="Imtiaz Ali — Software Engineer building backend systems, AI-powered tools, and containerized applications with modern DevOps practices.">
+<meta property="og:title" content="Imtiaz Ali — Software Engineer">
+<meta property="og:description" content="Software Engineer · Backend Systems · DevOps · AI Tooling">
+<meta property="og:type" content="website">
+<title>Imtiaz Ali — Software Engineer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f0d'/%3E%3Crect x='2.5' y='2.5' width='59' height='59' rx='12' fill='none' stroke='%2327c93f' stroke-opacity='.45' stroke-width='3'/%3E%3Cpath d='M16 20l12 12-12 12M32 44h16' stroke='%234ade80' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#0a0f0d;
+  --bg-soft:#0d1411;
+  --panel:#101915;
+  --panel2:#15221c;
+  --green:#4ade80;
+  --green-strong:#22c55e;
+  --green-dim:rgba(74,222,128,.12);
+  --cyan:#38bdf8;
+  --amber:#fbbf24;
+  --text:#ecf4ef;
+  --muted:#94a89d;
+  --line:#1d2e25;
+  --line-hover:#2f5c44;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',sans-serif;
+  --display:'Space Grotesk',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--green-strong);color:#04150b}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.mono{font-family:var(--mono)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#22382c;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--line-hover)}
+
+/* Header */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,15,13,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(29,46,37,.7);transition:border-color .3s,background .3s;
+}
+.topbar.scrolled{border-bottom-color:var(--line-hover);background:rgba(10,15,13,.92)}
+.topbar-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 1.05rem var(--mono);color:var(--text);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.brand .prompt{color:var(--green)}
+.nav{display:flex;gap:28px;font:500 .82rem var(--mono);color:var(--muted)}
+.nav a{position:relative;padding:6px 0;transition:color .2s}
+.nav a span{color:var(--green);margin-right:5px;font-size:.75rem;opacity:.75}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--green);border-radius:2px;box-shadow:0 0 10px var(--green)}
+.nav-cta{border:1px solid var(--line-hover);padding:8px 14px;border-radius:6px;color:var(--green)!important}
+.nav-cta:hover{background:var(--green-dim)}
+.menu{display:none;background:var(--panel);border:1px solid var(--line);color:var(--green);padding:7px 12px;border-radius:6px;font:600 .8rem var(--mono);cursor:pointer}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:132px 0 70px;overflow:hidden}
+#mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.45}
+.hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(74,222,128,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(74,222,128,.035) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 100%);
+}
+.hero-glow{position:absolute;width:700px;height:700px;left:-220px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.11),transparent 65%);pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+
+.status-pill{
+  display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border-radius:999px;
+  border:1px solid rgba(74,222,128,.25);background:rgba(74,222,128,.07);
+  font:500 .72rem var(--mono);color:var(--green);letter-spacing:.03em;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+.hero h1{
+  font:700 clamp(3.1rem,7vw,5.5rem)/1.03 var(--display);letter-spacing:-.045em;margin:22px 0 14px;
+}
+.hero h1 .grad{
+  background:linear-gradient(120deg,#ecf4ef 20%,#4ade80 85%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.typed-row{display:flex;align-items:center;gap:10px;font:500 clamp(1rem,2.2vw,1.3rem) var(--mono);color:var(--muted);min-height:2.1em;margin-bottom:22px}
+.typed-row .ps1{color:var(--green);font-weight:700}
+.typed-row #typed{color:var(--text)}
+.cursor{display:inline-block;width:10px;height:1.2em;background:var(--green);vertical-align:middle;animation:blink 1s steps(1) infinite;margin-left:2px}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.lead{color:var(--muted);font-size:1.02rem;max-width:540px;margin:0}
+.actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 22px;border-radius:7px;font:600 .85rem var(--mono);cursor:pointer;
+  transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;border:1px solid transparent;
+}
+.btn-primary{background:var(--green);color:#04150b;box-shadow:0 0 26px rgba(74,222,128,.18)}
+.btn-primary:hover{background:#6ee7a0;transform:translateY(-2px);box-shadow:0 6px 32px rgba(74,222,128,.3)}
+.btn-ghost{background:rgba(16,25,21,.7);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--green);color:var(--green);background:var(--green-dim);transform:translateY(-2px)}
+.hero-badges{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px;font:400 .72rem var(--mono);color:var(--muted)}
+.hero-badges span b{color:var(--green);font-weight:500;margin-right:5px}
+
+/* Terminal */
+.terminal{
+  position:relative;background:#0b120f;border:1px solid var(--line-hover);border-radius:12px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(74,222,128,.06),0 0 60px rgba(34,197,94,.08);
+  overflow:hidden;transform:perspective(1200px) rotateY(-3deg) rotateX(2deg);transition:transform .4s ease;
+}
+.terminal:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#101a15;border-bottom:1px solid var(--line)}
+.term-dot{width:11px;height:11px;border-radius:50%}
+.term-dot.r{background:#ff5f56}.term-dot.y{background:#ffbd2e}.term-dot.g{background:#27c93f}
+.term-title{margin-left:auto;margin-right:auto;font:500 .74rem var(--mono);color:var(--muted)}
+.term-title + .term-tag{margin-left:0}
+.term-tag{font:400 .66rem var(--mono);color:var(--green);background:rgba(74,222,128,.1);padding:2px 7px;border-radius:4px}
+.term-body{
+  height:360px;padding:18px 20px;overflow-y:auto;font:400 .82rem/1.7 var(--mono);color:#d7e6dd;
+  display:flex;flex-direction:column;justify-content:flex-end;scroll-behavior:smooth;
+}
+.term-body .line{white-space:pre-wrap;word-break:break-word}
+.term-body .cmd-line{margin-top:6px}
+.term-body .ps1{color:var(--green);font-weight:600;margin-right:9px}
+.term-body .t-dim{color:#7f968b}
+.term-body .t-green{color:var(--green)}
+.term-body .t-cyan{color:var(--cyan)}
+.term-body .t-amber{color:var(--amber)}
+.term-input-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.term-input-row label{color:var(--green);font-weight:600;white-space:nowrap;font-size:.78rem}
+.term-input-row input{
+  flex:1;background:transparent;border:0;outline:0;color:var(--text);font:inherit;caret-color:var(--green);min-width:0;
+}
+.term-input-row input::placeholder{color:#4e6458}
+.term-foot{display:flex;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);font:400 .67rem var(--mono);color:var(--muted);background:#0d1612}
+.term-foot .ok{color:var(--green)}
+
+/* Pipeline Strip */
+.pipeline-section{padding:0 0 40px;position:relative;z-index:3}
+.pipeline{
+  background:linear-gradient(180deg,rgba(21,34,28,.7),rgba(16,25,21,.85));
+  border:1px solid var(--line);border-radius:12px;padding:22px 26px;
+}
+.pipe-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px;font:500 .75rem var(--mono)}
+.pipe-head .file{color:var(--muted)}
+.pipe-head .file span{color:var(--green)}
+.pipe-status{display:inline-flex;align-items:center;gap:7px;color:var(--green);background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);padding:4px 11px;border-radius:999px;font-size:.68rem}
+.pipe-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pipe-step{display:flex;align-items:center;gap:12px;position:relative}
+.pipe-icon{
+  width:40px;height:40px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);color:var(--green);
+}
+.pipe-info strong{display:block;font:600 .84rem var(--display);letter-spacing:-.01em}
+.pipe-info small{font:400 .67rem var(--mono);color:var(--muted)}
+.pipe-connector{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden;min-width:20px}
+.pipe-connector::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--green));animation:flow 2.4s linear infinite}
+.pipe-step:nth-child(2) .pipe-connector::after{animation-delay:.6s}
+.pipe-step:nth-child(3) .pipe-connector::after{animation-delay:1.2s}
+@keyframes flow{0%{left:-30%}100%{left:100%}}
+
+/* Sections */
+section{padding:96px 0;position:relative;scroll-margin-top:72px}
+.kicker{font:500 .76rem var(--mono);color:var(--green);letter-spacing:.08em;display:block;margin-bottom:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:48px}
+.section-head h2{font:700 clamp(2rem,4.6vw,3.1rem)/1.1 var(--display);letter-spacing:-.035em;margin:0}
+.section-head p{max-width:410px;color:var(--muted);font-size:.94rem;margin:0}
+
+/* About + Neofetch */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.about-copy p{color:#c6d6cd;font-size:1.04rem;margin:0 0 18px}
+.about-copy p strong{color:var(--text)}
+.about-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:11px;font:400 .84rem var(--mono);color:var(--muted)}
+.about-list li::before{content:"✔";color:var(--green);margin-right:10px;font-weight:700}
+.neofetch{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  font:400 .8rem/1.75 var(--mono);box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.neofetch-body{padding:24px 26px;display:flex;gap:26px;align-items:center}
+.ascii-logo{
+  color:var(--green);font:700 .82rem/1.25 var(--mono);white-space:pre;margin:0;flex-shrink:0;
+  text-shadow:0 0 18px rgba(74,222,128,.3);
+}
+.neo-info{flex:1;min-width:0}
+.neo-info .neo-user{color:var(--green);font-weight:700;font-size:.88rem}
+.neo-info .neo-sep{color:var(--line-hover)}
+.neo-info .row{display:flex;gap:8px}
+.neo-info .k{color:var(--green);min-width:76px;font-weight:500}
+.neo-info .v{color:#dcebe2}
+
+/* Skills */
+.stack-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.stack-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:26px;transition:border-color .25s,transform .25s,background .25s}
+.stack-card:hover{border-color:var(--line-hover);transform:translateY(-3px);background:var(--panel2)}
+.stack-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font:600 .8rem var(--mono)}
+.stack-head .path{color:var(--green)}
+.stack-head .tag-idx{color:#4e6458;font-weight:400}
+.skill-pills{display:flex;flex-wrap:wrap;gap:9px}
+.skill-pill{
+  font:500 .78rem var(--mono);color:#d8e8de;background:rgba(10,15,13,.65);
+  border:1px solid var(--line);padding:8px 13px;border-radius:6px;display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.skill-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);opacity:.65}
+.skill-pill:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+
+/* Projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project{
+  position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;
+  display:flex;flex-direction:column;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;
+}
+.project::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(74,222,128,.1),transparent 60%);
+}
+.project:hover{border-color:var(--line-hover);transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.project:hover::before{opacity:1}
+.project > *{position:relative;z-index:1}
+.project-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:400 .72rem var(--mono);color:var(--muted)}
+.repo-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.repo-path b{color:var(--green);font-weight:500}
+.live-badge{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:.65rem;border:1px solid rgba(74,222,128,.22);background:rgba(74,222,128,.06);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.live-badge i{width:5px;height:5px;border-radius:50%;background:var(--green);display:inline-block}
+.project h3{font:700 1.45rem/1.25 var(--display);letter-spacing:-.025em;margin:20px 0 10px}
+.project p{color:var(--muted);font-size:.91rem;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.tag{font:400 .68rem var(--mono);color:#9fd8b3;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.14);padding:4px 9px;border-radius:4px}
+.project-bottom{margin-top:auto;padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:14px;font:500 .76rem var(--mono)}
+.project-link{color:var(--green);display:inline-flex;align-items:center;gap:7px}
+.project-link:hover{color:var(--text)}
+.proj-lang{color:var(--muted);font-size:.7rem;display:inline-flex;align-items:center;gap:6px}
+.proj-lang i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.projects-more{margin-top:30px;text-align:center}
+.textlink{font:500 .82rem var(--mono);color:var(--green);border-bottom:1px solid rgba(74,222,128,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
+.textlink:hover{color:var(--text);border-bottom-color:var(--text)}
+
+/* Contact */
+.contact-shell{
+  background:linear-gradient(145deg,#111d17,#0c130f);border:1px solid var(--line-hover);border-radius:16px;
+  padding:50px;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;position:relative;overflow:hidden;
+}
+.contact-shell:before{content:"";position:absolute;width:420px;height:420px;left:-140px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.12),transparent 68%);pointer-events:none}
+.contact-info h2{font:700 clamp(2.1rem,4.5vw,3.2rem)/1.1 var(--display);letter-spacing:-.035em;margin:0 0 18px}
+.contact-info h2 span{color:var(--green)}
+.contact-info p{color:var(--muted);margin:0 0 30px;max-width:420px}
+.contact-links{display:grid;gap:12px}
+.contact-card{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:rgba(10,15,13,.7);border:1px solid var(--line);border-radius:9px;padding:15px 18px;
+  transition:border-color .2s,background .2s;font:500 .84rem var(--mono);
+}
+.contact-card:hover{border-color:var(--green);background:rgba(74,222,128,.06)}
+.contact-card .lbl{font-size:.68rem;color:var(--muted);display:block;margin-bottom:2px}
+.contact-card .val{color:var(--text)}
+.contact-card .arr{color:var(--green);font-size:1.1rem}
+.contact-form{position:relative;z-index:1;display:grid;gap:16px}
+.field label{display:block;font:500 .73rem var(--mono);color:var(--green);margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;background:rgba(10,15,13,.85);border:1px solid var(--line);border-radius:7px;
+  color:var(--text);padding:12px 14px;font:400 .88rem var(--sans);transition:border-color .2s,box-shadow .2s;resize:vertical;
+}
+.field textarea{min-height:118px}
+.field input::placeholder,.field textarea::placeholder{color:#52685c}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(74,222,128,.1)}
+.form-status{display:none;font:400 .78rem/1.55 var(--mono);padding:12px 14px;border-radius:7px;border:1px solid var(--line)}
+.form-status.show{display:block}
+.form-status.success{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.35);color:var(--green)}
+.form-status.info{background:rgba(251,191,36,.06);border-color:rgba(251,191,36,.3);color:#fcd34d}
+.form-status.error{background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.35);color:#fca5a5}
+.form-status a{color:var(--text);text-decoration:underline;margin-left:6px}
+.btn[disabled]{opacity:.6;cursor:not-allowed;transform:none!important}
+
+/* Footer */
+.footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font:400 .74rem var(--mono)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer a:hover{color:var(--green)}
+.footer .exit-code{color:var(--green)}
+
+/* Reveal */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.js .reveal.visible{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .cursor{opacity:1}
+}
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero{padding:118px 0 56px;min-height:auto}
+  .terminal{transform:none;max-width:640px}
+  .pipe-steps{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .pipe-connector{display:none}
+  .about-grid{grid-template-columns:1fr;gap:38px}
+  .contact-shell{grid-template-columns:1fr;padding:36px;gap:36px}
+}
+@media(max-width:680px){
+  .wrap{width:min(100% - 32px,600px)}
+  .menu{display:block}
+  .nav{
+    display:none;position:absolute;top:72px;left:16px;right:16px;flex-direction:column;gap:14px;
+    background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.5);
+  }
+  .nav.open{display:flex}
+  section{padding:70px 0;scroll-margin-top:68px}
+  .section-head{display:block}
+  .section-head p{margin-top:16px}
+  .stack-grid,.projects{grid-template-columns:1fr}
+  .pipe-steps{grid-template-columns:1fr 1fr;gap:16px}
+  .pipe-step{gap:10px}
+  .pipe-icon{width:34px;height:34px}
+  .neofetch-body{flex-direction:column;align-items:flex-start;gap:16px;padding:20px}
+  .term-body{height:330px;font-size:.75rem;padding:14px}
+  .contact-shell{padding:28px 22px}
+  .project{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#home"><span class="prompt">~/</span>imtiaz-ali</a>
+    <nav class="nav" id="nav" aria-label="Primary navigation">
+      <a href="#about"><span>01.</span>About</a>
+      <a href="#skills"><span>02.</span>Stack</a>
+      <a href="#projects"><span>03.</span>Projects</a>
+      <a href="#contact" class="nav-cta">./contact</a>
+    </nav>
+    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">[menu]</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="status-pill"><span class="dot"></span> OPEN TO OPPORTUNITIES</div>
+        <h1>Hi, I'm<br><span class="grad">Imtiaz Ali.</span></h1>
+        <div class="typed-row" aria-label="Software Engineer">
+          <span class="ps1">~$</span><span id="typed">Software Engineer</span><span class="cursor" aria-hidden="true"></span>
+        </div>
+        <p class="lead">I build and ship reliable software — from offline-first desktop and mobile applications to AI-powered APIs and containerized backends. Clean code, automated tests, and dependable deployments.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects →</a>
+          <a class="btn btn-ghost" href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+        <div class="hero-badges">
+          <span><b>●</b>Linux &amp; Docker</span>
+          <span><b>●</b>CI/CD Ready</span>
+          <span><b>●</b>Backend · AI · DevOps</span>
+        </div>
+      </div>
+
+      <!-- Interactive Terminal -->
+      <div class="terminal" id="terminal">
+        <div class="term-bar">
+          <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+          <span class="term-title">imtiaz@linux: ~</span>
+          <span class="term-tag">bash</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div id="term-history"></div>
+          <div class="term-input-row">
+            <label for="term-input">imtiaz@linux:~$</label>
+            <input id="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help' or watch demo..." aria-label="Interactive terminal command">
+          </div>
+        </div>
+        <div class="term-foot">
+          <span><span class="ok">●</span> interactive — try <span class="ok">help</span>, <span class="ok">skills</span>, <span class="ok">projects</span></span>
+          <span>UTF-8 · bash</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CI/CD PIPELINE STRIP -->
+  <div class="pipeline-section">
+    <div class="wrap">
+      <div class="pipeline reveal">
+        <div class="pipe-head">
+          <span class="file"><span>⚙</span> workflow: build-test-deploy.yml</span>
+          <span class="pipe-status"><span class="dot"></span> all checks passing</span>
+        </div>
+        <div class="pipe-steps">
+          <div class="pipe-step">
+            <div class="pipe-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v6M18 9a9 9 0 0 1-9 9"/></svg>
+            </div>
+            <div class="pipe-info"><strong>Commit</strong><small>git · clean history</small></div>
+            <div class="pipe-connector"></div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+            </div>
+            <div class="pipe-info"><strong>Containerize</strong><small>docker compose</small></div>
+            <div class="pipe-connector"></div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <div class="pipe-info"><strong>Test</strong><small>pytest · validation</small></div>
+            <div class="pipe-connector"></div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <div class="pipe-info"><strong>Deploy</strong><small>health checks ✔</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="kicker">~/about</span><h2>Software Engineer.</h2></div>
+        <p>Focused on building useful software and dependable systems — from code to deployment.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>I'm <strong>Imtiaz Ali</strong>, a Software Engineer based in Peshawar, Pakistan. I build practical software across the stack — backend services, cross-platform desktop and mobile apps, AI-powered tools, and automated deployment workflows.</p>
+          <p>I care about clean architecture, secure APIs, reliable databases, and shipping code that works consistently in real-world environments — not just on localhost.</p>
+          <ul class="about-list">
+            <li>Offline-first desktop &amp; mobile systems (Electron, React, Capacitor)</li>
+            <li>AI-powered backends &amp; natural-language database tooling</li>
+            <li>Containerized APIs with Docker, PostgreSQL &amp; automated tests</li>
+            <li>Applied machine learning &amp; data-driven web apps</li>
+          </ul>
+        </div>
+        <div class="neofetch reveal" aria-label="System summary">
+          <div class="term-bar">
+            <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+            <span class="term-title">neofetch</span>
+          </div>
+          <div class="neofetch-body">
+<pre class="ascii-logo">   ██╗ █████╗
+   ██║██╔══██╗
+   ██║███████║
+██ ██║██╔══██║
+╚████╔╝██║  ██║
+ ╚═══╝ ╚═╝  ╚═╝</pre>
+            <div class="neo-info">
+              <div class="neo-user">imtiaz@peshawar</div>
+              <div class="neo-sep">────────────────────────</div>
+              <div class="row"><span class="k">Role:</span><span class="v">Software Engineer</span></div>
+              <div class="row"><span class="k">Focus:</span><span class="v">Backend · AI · DevOps</span></div>
+              <div class="row"><span class="k">OS:</span><span class="v">Linux / Windows</span></div>
+              <div class="row"><span class="k">Shell:</span><span class="v">Bash · PowerShell</span></div>
+              <div class="row"><span class="k">Infra:</span><span class="v">Docker · PostgreSQL</span></div>
+              <div class="row"><span class="k">Status:</span><span class="v" style="color:var(--green)">Open to work</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="kicker">~/stack</span><h2>Tools &amp; Technologies.</h2></div>
+        <p>A practical, production-oriented stack for building, testing, and deploying software.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card reveal">
+          <div class="stack-head"><span class="path">~/stack/backend</span><span class="tag-idx">[01]</span></div>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span><span class="skill-pill">FastAPI</span><span class="skill-pill">Flask</span>
+            <span class="skill-pill">Express</span><span class="skill-pill">REST APIs</span><span class="skill-pill">Pytest</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <div class="stack-head"><span class="path">~/stack/frontend-apps</span><span class="tag-idx">[02]</span></div>
+          <div class="skill-pills">
+            <span class="skill-pill">JavaScript</span><span class="skill-pill">TypeScript</span><span class="skill-pill">React</span>
+            <span class="skill-pill">Electron</span><span class="skill-pill">Capacitor</span><span class="skill-pill">HTML &amp; CSS</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <div class="stack-head"><span class="path">~/stack/devops-infra</span><span class="tag-idx">[03]</span></div>
+          <div class="skill-pills">
+            <span class="skill-pill">Docker</span><span class="skill-pill">Docker Compose</span><span class="skill-pill">Linux</span>
+            <span class="skill-pill">Git &amp; GitHub</span><span class="skill-pill">Shell</span><span class="skill-pill">CI/CD</span>
+          </div>
+        </div>
+        <div class="stack-card reveal">
+          <div class="stack-head"><span class="path">~/stack/data-ai</span><span class="tag-idx">[04]</span></div>
+          <div class="skill-pills">
+            <span class="skill-pill">PostgreSQL</span><span class="skill-pill">SQLite</span><span class="skill-pill">SQL</span>
+            <span class="skill-pill">Scikit-learn</span><span class="skill-pill">Pandas</span><span class="skill-pill">LLM SQL Tooling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="kicker">~/projects</span><h2>Things I've Built.</h2></div>
+        <p>Production-style applications, AI tools, and containerized backends — all open source on GitHub.</p>
+      </div>
+      <div class="projects">
+        <article class="project reveal">
+          <div class="project-top"><span class="repo-path"><b>imtiaxx</b>/Nutrion</span><span class="live-badge"><i></i>OPEN SOURCE</span></div>
+          <h3>Nutrion Pharma ERP &amp; POS</h3>
+          <p>Offline-first pharmacy ERP and point-of-sale system built as two independent applications — a Windows desktop app and an Android app — each running its own local API and SQLite database.</p>
+          <div class="tags"><span class="tag">Electron</span><span class="tag">React</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">Capacitor</span></div>
+          <div class="project-bottom">
+            <a class="project-link" href="https://github.com/imtiaxx/Nutrion" target="_blank" rel="noreferrer">git clone · view repo ↗</a>
+            <span class="proj-lang"><i style="background:#f1e05a"></i>JavaScript</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top"><span class="repo-path"><b>imtiaxx</b>/ai-sql-assistant</span><span class="live-badge"><i></i>OPEN SOURCE</span></div>
+          <h3>AI SQL Assistant</h3>
+          <p>AI database copilot that converts natural-language questions into validated, read-only SQL and returns real insights as dynamic tables, charts, and analysis — with strict query safety checks.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">LLM</span></div>
+          <div class="project-bottom">
+            <a class="project-link" href="https://github.com/imtiaxx/ai-sql-assistant" target="_blank" rel="noreferrer">git clone · view repo ↗</a>
+            <span class="proj-lang"><i></i>Python</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top"><span class="repo-path"><b>imtiaxx</b>/devops-forge</span><span class="live-badge"><i></i>OPEN SOURCE</span></div>
+          <h3>DevOpsForge</h3>
+          <p>Containerized FastAPI service with PostgreSQL, featuring Docker Compose networking, health checks, environment-based configuration, persistent volumes, non-root containers, and Pytest coverage.</p>
+          <div class="tags"><span class="tag">Docker</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Pytest</span><span class="tag">Linux</span></div>
+          <div class="project-bottom">
+            <a class="project-link" href="https://github.com/imtiaxx/devops-forge" target="_blank" rel="noreferrer">git clone · view repo ↗</a>
+            <span class="proj-lang"><i></i>Python</span>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top"><span class="repo-path"><b>imtiaxx</b>/spam-email-detection</span><span class="live-badge"><i></i>OPEN SOURCE</span></div>
+          <h3>Spam Email Detection</h3>
+          <p>End-to-end text classification pipeline using TF-IDF and Multinomial Naive Bayes — from data cleaning and evaluation to serving predictions through a Flask web app.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Flask</span><span class="tag">Pandas</span></div>
+          <div class="project-bottom">
+            <a class="project-link" href="https://github.com/imtiaxx/spam-email-detection" target="_blank" rel="noreferrer">git clone · view repo ↗</a>
+            <span class="proj-lang"><i></i>Python</span>
+          </div>
+        </article>
+      </div>
+      <div class="projects-more reveal">
+        <a class="textlink" href="https://github.com/imtiaxx?tab=repositories" target="_blank" rel="noreferrer">→ Explore all repositories on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-shell reveal">
+        <div class="contact-info">
+          <span class="kicker">~/contact</span>
+          <h2>Let's ship something <span>great.</span></h2>
+          <p>Open to software engineering roles, freelance projects, and technical collaborations. Send a message or connect on GitHub.</p>
+          <div class="contact-links">
+            <a class="contact-card" href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">
+              <span><span class="lbl">GITHUB</span><span class="val">github.com/imtiaxx</span></span>
+              <span class="arr">↗</span>
+            </a>
+            <div class="contact-card" style="cursor:default">
+              <span><span class="lbl">LOCATION</span><span class="val">Peshawar, Pakistan · UTC+5</span></span>
+              <span class="arr" style="font-size:.8rem">●</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name">$ name</label>
+            <input id="cf-name" name="name" type="text" placeholder="Your name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="cf-email">$ email</label>
+            <input id="cf-email" name="email" type="email" placeholder="you@company.com" required maxlength="150">
+          </div>
+          <div class="field">
+            <label for="cf-message">$ message</label>
+            <textarea id="cf-message" name="message" placeholder="Tell me about your project or role..." required maxlength="2000"></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Portfolio Contact — New Message">
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <button class="btn btn-primary" type="submit" id="cf-submit">Send Message ↵</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> Imtiaz Ali · Software Engineer</span>
+    <span>$ exit <span class="exit-code">0</span> &nbsp;·&nbsp; <a href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">github</a> · <a href="#home">cd ~</a></span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIG — Connect Formspree to enable direct form delivery.
+   Paste your Formspree endpoint below (e.g. "https://formspree.io/f/abcdwxyz").
+   ========================================================= */
+const FORMSPREE_ENDPOINT = "";
+
+document.getElementById('year').textContent = new Date().getFullYear();
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Sticky nav, mobile menu, scroll spy ---------- */
+const topbar = document.getElementById('topbar');
+const menu = document.getElementById('menu');
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  topbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+menu.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? '[close]' : '[menu]';
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+  menu.textContent = '[menu]';
+}));
+
+const revealEls = Array.from(document.querySelectorAll('.reveal'));
+function revealInView() {
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  for (let i = revealEls.length - 1; i >= 0; i--) {
+    const el = revealEls[i];
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh - 20 && rect.bottom > 0) {
+      el.classList.add('visible');
+      if (revealObserver) revealObserver.unobserve(el);
+      revealEls.splice(i, 1);
+    }
+  }
+  if (revealEls.length === 0) {
+    window.removeEventListener('scroll', revealInView);
+    window.removeEventListener('resize', revealInView);
+  }
+}
+const revealObserver = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -20px 0px' })
+  : null;
+revealEls.forEach(el => {
+  if (revealObserver) revealObserver.observe(el);
+  else el.classList.add('visible');
+});
+revealInView();
+window.addEventListener('scroll', revealInView, { passive: true });
+window.addEventListener('resize', revealInView, { passive: true });
+
+const navLinks = nav.querySelectorAll('a[href^="#"]:not(.nav-cta)');
+if ('IntersectionObserver' in window) {
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+}
+
+/* ---------- Hero typewriter roles ---------- */
+const roles = ['Software Engineer', 'Backend Systems Builder', 'DevOps Practitioner', 'AI Tooling Developer'];
+const typedEl = document.getElementById('typed');
+if (!prefersReducedMotion) {
+  let rIdx = 0, cIdx = roles[0].length, deleting = true;
+  const tick = () => {
+    const current = roles[rIdx];
+    if (deleting) {
+      cIdx--;
+      typedEl.textContent = current.slice(0, cIdx);
+      if (cIdx === 0) { deleting = false; rIdx = (rIdx + 1) % roles.length; setTimeout(tick, 350); return; }
+      setTimeout(tick, 45);
+    } else {
+      cIdx++;
+      typedEl.textContent = roles[rIdx].slice(0, cIdx);
+      if (cIdx === roles[rIdx].length) { deleting = true; setTimeout(tick, 2200); return; }
+      setTimeout(tick, 80);
+    }
+  };
+  setTimeout(tick, 2400);
+}
+
+/* ---------- Interactive + auto-demo Terminal ---------- */
+const termBody = document.getElementById('term-body');
+const termHistory = document.getElementById('term-history');
+const termInput = document.getElementById('term-input');
+let userTookOver = false;
+let demoRunning = false;
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function addLine(html, cls = 'line') {
+  const div = document.createElement('div');
+  div.className = cls;
+  div.innerHTML = html;
+  termHistory.appendChild(div);
+  termBody.scrollTop = termBody.scrollHeight;
+  return div;
+}
+
+function addCmdLine(text) {
+  return addLine('<span class="ps1">imtiaz@linux:~$</span><span class="typed-cmd"></span>', 'line cmd-line');
+}
+
+const demoSteps = [
+  { cmd: 'whoami', out: [
+    '<span class="t-green">imtiaz-ali</span> — Software Engineer',
+    '<span class="t-dim">Peshawar, PK · Backend · DevOps · AI</span>'
+  ]},
+  { cmd: 'docker compose up -d', out: [
+    '<span class="t-dim">[+] Running 3/3</span>',
+    ' <span class="t-green">✔</span> Network devops-net <span class="t-dim">Created</span>',
+    ' <span class="t-green">✔</span> Container postgres <span class="t-green">Healthy</span>',
+    ' <span class="t-green">✔</span> Container fastapi  <span class="t-green">Started</span>'
+  ]},
+  { cmd: 'pytest -q', out: [
+    '<span class="t-green">✔ all tests passed</span> <span class="t-dim">(exit code 0)</span>'
+  ]},
+  { cmd: 'git push origin main', out: [
+    '<span class="t-cyan">→</span> pipeline triggered: build → test → deploy',
+    '<span class="t-green">✔ deployed successfully</span> <span class="t-dim">· try typing help below</span>'
+  ]}
+];
+
+async function runDemo() {
+  if (prefersReducedMotion) {
+    demoSteps.forEach(step => {
+      addLine('<span class="ps1">imtiaz@linux:~$</span>' + escapeHtml(step.cmd), 'line cmd-line');
+      step.out.forEach(l => addLine(l));
+    });
+    return;
+  }
+  demoRunning = true;
+  while (!userTookOver) {
+    if (userTookOver) break;
+    termHistory.innerHTML = '';
+    for (const step of demoSteps) {
+      if (userTookOver) break;
+      const line = addCmdLine();
+      const target = line.querySelector('.typed-cmd');
+      for (let i = 0; i < step.cmd.length; i++) {
+        if (userTookOver) return;
+        target.textContent += step.cmd[i];
+        termBody.scrollTop = termBody.scrollHeight;
+        await wait(42);
+      }
+      await wait(380);
+      if (userTookOver) return;
+      step.out.forEach(l => addLine(l));
+      await wait(1100);
+    }
+    await wait(2800);
+  }
+  demoRunning = false;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+}
+
+termInput.addEventListener('focus', () => {
+  userTookOver = true;
+  termInput.placeholder = '';
+});
+document.getElementById('terminal').addEventListener('click', () => termInput.focus());
+
+const commands = {
+  help: () => [
+    '<span class="t-green">Available commands:</span>',
+    '  <span class="t-cyan">whoami</span>     about Imtiaz',
+    '  <span class="t-cyan">skills</span>     tech stack overview',
+    '  <span class="t-cyan">projects</span>   featured GitHub projects',
+    '  <span class="t-cyan">stack</span>      backend &amp; devops tools',
+    '  <span class="t-cyan">ls</span>         list project directories',
+    '  <span class="t-cyan">github</span>     open GitHub profile ↗',
+    '  <span class="t-cyan">contact</span>    jump to contact section',
+    '  <span class="t-cyan">clear</span>      clear terminal'
+  ],
+  whoami: () => [
+    'Imtiaz Ali — <span class="t-green">Software Engineer</span> based in Peshawar, Pakistan.',
+    '<span class="t-dim">Building backend systems, cross-platform apps, AI tools &amp; Dockerized APIs.</span>'
+  ],
+  skills: () => [
+    '<span class="t-green">backend:</span>  Python, FastAPI, Flask, Express, REST APIs',
+    '<span class="t-green">frontend:</span> JavaScript, TypeScript, React, Electron, Capacitor',
+    '<span class="t-green">devops:</span>   Docker, Docker Compose, Linux, Git, Pytest',
+    '<span class="t-green">data/ai:</span>  PostgreSQL, SQLite, SQL, Scikit-learn, Pandas'
+  ],
+  stack: () => [
+    '<span class="t-green">docker ps:</span>',
+    '  fastapi-api      Up (healthy)   0.0.0.0:8000->8000/tcp',
+    '  postgres-db      Up (healthy)   5432/tcp',
+    '<span class="t-dim">All services running smoothly.</span>'
+  ],
+  projects: () => [
+    '<span class="t-green">01</span> Nutrion Pharma ERP &amp; POS <span class="t-dim">— Electron, React, SQLite</span>',
+    '<span class="t-green">02</span> AI SQL Assistant          <span class="t-dim">— FastAPI, PostgreSQL, LLM</span>',
+    '<span class="t-green">03</span> DevOpsForge               <span class="t-dim">— Docker, FastAPI, Pytest</span>',
+    '<span class="t-green">04</span> Spam Email Detection      <span class="t-dim">— Scikit-learn, Flask</span>',
+    '<span class="t-dim">Scroll down or run `open github` to explore.</span>'
+  ],
+  ls: () => ['Nutrion/   ai-sql-assistant/   devops-forge/   spam-email-detection/   README.md'],
+  pwd: () => ['/home/imtiaz/portfolio'],
+  date: () => [escapeHtml(new Date().toString())]
+};
+
+termInput.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const raw = termInput.value.trim();
+  termInput.value = '';
+  userTookOver = true;
+  addLine('<span class="ps1">imtiaz@linux:~$</span>' + escapeHtml(raw), 'line cmd-line');
+  if (!raw) return;
+
+  const [cmd, arg] = raw.toLowerCase().split(/\s+/, 2);
+  if (cmd === 'clear') { termHistory.innerHTML = ''; return; }
+  if (cmd === 'github' || (cmd === 'open' && arg === 'github')) {
+    addLine('Opening <a href="https://github.com/imtiaxx" target="_blank" rel="noreferrer" class="t-green" style="text-decoration:underline">github.com/imtiaxx ↗</a>');
+    window.open('https://github.com/imtiaxx', '_blank', 'noopener');
+    return;
+  }
+  if (cmd === 'contact') {
+    addLine('<span class="t-green">→</span> Jumping to contact section...');
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  if (commands[cmd]) {
+    commands[cmd]().forEach(l => addLine(l));
+  } else {
+    addLine('<span class="t-amber">bash:</span> ' + escapeHtml(cmd) + ': command not found <span class="t-dim">(type `help`)</span>');
+  }
+  termBody.scrollTop = termBody.scrollHeight;
+});
+
+runDemo();
+
+/* ---------- Project card spotlight effect ---------- */
+document.querySelectorAll('.project').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+  });
+});
+
+/* ---------- Contact form (Formspree ready) ---------- */
+const form = document.getElementById('contact-form');
+const statusBox = document.getElementById('form-status');
+const submitBtn = document.getElementById('cf-submit');
+
+function showStatus(type, html) {
+  statusBox.className = 'form-status show ' + type;
+  statusBox.innerHTML = html;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+
+  if (!name || !email || !message) {
+    showStatus('error', 'Please fill in your name, email, and message.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showStatus('error', 'Please enter a valid email address.');
+    return;
+  }
+
+  if (!FORMSPREE_ENDPOINT) {
+    showStatus('info', 'Direct inbox delivery is being connected. In the meantime, reach out on GitHub → <a href="https://github.com/imtiaxx" target="_blank" rel="noreferrer">github.com/imtiaxx</a>');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+  try {
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, message, _subject: 'Portfolio Contact — ' + name })
+    });
+    if (res.ok) {
+      form.reset();
+      showStatus('success', '✔ Message sent successfully. Thank you — I\'ll get back to you soon!');
+    } else {
+      showStatus('error', 'Something went wrong sending your message. Please try again or reach out on GitHub.');
+    }
+  } catch (err) {
+    showStatus('error', 'Network error while sending. Please check your connection or reach out on GitHub.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message ↵';
+  }
+});
+
+/* ---------- Hero microservices mesh canvas ---------- */
+(function () {
+  const canvas = document.getElementById('mesh');
+  if (!canvas || prefersReducedMotion) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, nodes = [], running = true, rafId = null;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.parentElement.getBoundingClientRect();
+    w = rect.width; h = rect.height;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = w < 700 ? 20 : 38;
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35
+    }));
+  }
+
+  function draw() {
+    if (!running) return;
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0 || n.x > w) n.vx *= -1;
+      if (n.y < 0 || n.y > h) n.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, 1.6, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(74,222,128,0.45)';
+      ctx.fill();
+      for (let j = i + 1; j < nodes.length; j++) {
+        const m = nodes[j];
+        const dx = n.x - m.x, dy = n.y - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 140) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
+          ctx.strokeStyle = 'rgba(74,222,128,' + (0.12 * (1 - dist / 140)) + ')';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  function start() { if (!running && !document.hidden) { running = true; rafId = requestAnimationFrame(draw); } }
+  function stop() { running = false; if (rafId) cancelAnimationFrame(rafId); }
+
+  resize();
+  draw();
+  window.addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      entries[0].isIntersecting ? start() : stop();
+    }).observe(canvas.parentElement);
+  }
+})();
+</script>
+</body>
+</html>
