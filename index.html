@@ -627,7 +627,7 @@ a.contact-card:hover{border-color:var(--accent);background:rgba(224,53,90,.07);t
           <div class="pipe-head-left">
             <span class="wf-yml">⚙</span>
             <span class="file">.github/workflows/<b>skills-delivery.yml</b></span>
-            <span class="wf-commit">main · commit 15ac7a6</span>
+            <span class="wf-commit" id="wf-commit">main · latest</span>
           </div>
           <div class="pipe-head-right">
             <span class="pipe-status done" id="wf-status"><span class="st-dot"></span><span id="wf-status-text">all jobs passing</span></span>
@@ -1384,8 +1384,21 @@ runDemo();
 
   runBtn.addEventListener('click', runWorkflow);
 
+  // Real latest commit SHA from GitHub API
+  let latestSha = '';
+  fetch('https://api.github.com/repos/imtiaxx/imtiaxx.github.io/commits/main')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(data => {
+      if (data && data.sha) {
+        latestSha = data.sha.slice(0, 7);
+        const badge = document.getElementById('wf-commit');
+        if (badge) badge.textContent = 'main · ' + latestSha;
+      }
+    })
+    .catch(() => {});
+
   // Initial state: passed summary in log, auto-run once when scrolled into view
-  logLine('<span class="lg-dim">$ workflow status — last commit 15ac7a6 on main</span>');
+  logLine('<span class="lg-dim">$ workflow status — branch main</span>');
   logLine('<span class="lg-ok">✔ frontend-ui · backend-api · docker-qa · cicd-release</span> <span class="lg-dim">— click "Run workflow" to watch live execution</span>');
 
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
